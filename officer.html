@@ -111,7 +111,7 @@
       });
     }
     function loadAll() {
-      Promise.all([Api.getStaffConsuls(), Api.getStaffMissions(), staffFetch("/api/admin/users/").catch(function () { return []; })]).then(function (res) {
+      Promise.all([Api.getStaffConsuls(), Api.getStaffMissions(), staffFetch("/api/contracts/ambassadors/").catch(function () { return []; })]).then(function (res) {
         var consuls = res[0] || [], missions = res[1] || [], users = res[2] || [];
         var homSel = byId("mHom"); homSel.innerHTML = '<option value="">-- Select Ambassador (Optional) --</option>';
         users.filter(function (u) { return u.role === "ambassador"; }).forEach(function (u) {
