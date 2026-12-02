@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation | Ministry of Foreign and Diaspora Affairs</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .hub-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e4e0;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hub-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: #14551b;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    .hub-brand img { height: 42px; }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .portal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #e0e4e0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(20, 85, 27, 0.14);
+      border-color: #14551b;
+    }
+    .portal-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e8f3e9;
+      color: #14551b;
+      margin-bottom: 12px;
+    }
+    .portal-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: #14551b;
+    }
+    .portal-card p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #444444;
+    }
+    .portal-cta {
+      background: #14551b;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-header">
+    <div class="hub-brand">
+      <img src="images/logo.png.png" alt="Kenya Coat of Arms" onerror="this.style.display='none'">
+      <span>Ministry of Foreign and Diaspora Affairs &mdash; e-HCMS</span>
+    </div>
+  </header>
+  <div class="flag-strip"></div>
+
+    <main style="max-width:1100px;margin:28px auto;padding:0 20px;">
+    <section style="background:rgba(255,255,255,0.96);border-radius:16px;padding:32px;box-shadow:0 8px 28px rgba(0,0,0,0.08);border-left:5px solid #146c19;margin-bottom:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+        <div>
+          <h1 style="margin:0 0 6px;color:#146c19;font-size:28px;">EHCMS System Documentation</h1>
+          <p style="margin:0;color:#444;font-size:15px;">End-to-end operational workflow and role responsibilities across Kenyan Diplomatic Missions and Ministry Headquarters.</p>
+        </div>
+        <button type="button" onclick="window.print()" style="background:#146c19;color:#fff;border:none;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;">PRINT / SAVE PDF</button>
+      </div>
+
+      <h2 style="color:#146c19;font-size:20px;margin:24px 0 12px;">1. System Governance Workflow</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;">
+        <div style="background:#f5faf5;border:1px solid #cfe3d0;border-radius:12px;padding:16px;">
+          <span style="display:inline-block;background:#146c19;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;">STEP 1</span>
+          <h3 style="margin:0 0 6px;font-size:15px;color:#146c19;">Mission &amp; Contract Setup</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#333;">HQ Desk Officer registers diplomatic missions, links Honorary Consuls, and issues initial appointment contracts.</p>
+        </div>
+        <div style="background:#f5faf5;border:1px solid #cfe3d0;border-radius:12px;padding:16px;">
+          <span style="display:inline-block;background:#146c19;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;">STEP 2</span>
+          <h3 style="margin:0 0 6px;font-size:15px;color:#146c19;">Dual-MFA Login</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#333;">Users sign in with Work ID &amp; password plus a 6-digit OTP delivered automatically via Email and SMS.</p>
+        </div>
+        <div style="background:#f5faf5;border:1px solid #cfe3d0;border-radius:12px;padding:16px;">
+          <span style="display:inline-block;background:#146c19;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;">STEP 3</span>
+          <h3 style="margin:0 0 6px;font-size:15px;color:#146c19;">Activity &amp; Quarterly Reports</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#333;">Honorary Consuls log diplomatic activities and submit quarterly reports before statutory deadlines.</p>
+        </div>
+        <div style="background:#f5faf5;border:1px solid #cfe3d0;border-radius:12px;padding:16px;">
+          <span style="display:inline-block;background:#146c19;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;">STEP 4</span>
+          <h3 style="margin:0 0 6px;font-size:15px;color:#146c19;">Mission Endorsement</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#333;">Supervising Heads of Mission review quarterly reports, score performance, and recommend renewals.</p>
+        </div>
+        <div style="background:#f5faf5;border:1px solid #cfe3d0;border-radius:12px;padding:16px;">
+          <span style="display:inline-block;background:#146c19;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px;">STEP 5</span>
+          <h3 style="margin:0 0 6px;font-size:15px;color:#146c19;">Renewal &amp; Audit Governance</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#333;">HQ Director triggers 90/60/30-day expiry alerts, approves renewals (v1 &rarr; v2), and exports briefings.</p>
+        </div>
+      </div>
+
+      <h2 style="color:#146c19;font-size:20px;margin:28px 0 12px;">2. How Each Role Operates</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <div style="background:#fff;border:1px solid #dfe4df;border-top:4px solid #146c19;border-radius:12px;padding:18px;">
+          <h3 style="margin:0 0 8px;color:#146c19;font-size:16px;">Honorary Consul</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:#333;">
+            <li>Monitors supervising mission and contract countdown.</li>
+            <li>Updates consular profile and office contacts.</li>
+            <li>Logs trade, diaspora, and diplomatic engagements.</li>
+            <li>Drafts and submits Quarterly Reports.</li>
+          </ul>
+        </div>
+        <div style="background:#fff;border:1px solid #dfe4df;border-top:4px solid #146c19;border-radius:12px;padding:18px;">
+          <h3 style="margin:0 0 8px;color:#146c19;font-size:16px;">Head of Mission (Ambassador)</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:#333;">
+            <li>Supervises Honorary Consuls under mission jurisdiction.</li>
+            <li>Reviews and endorses submitted Quarterly Reports.</li>
+            <li>Completes structured Performance Evaluations.</li>
+            <li>Submits formal Renewal Recommendations to HQ.</li>
+          </ul>
+        </div>
+        <div style="background:#fff;border:1px solid #dfe4df;border-top:4px solid #146c19;border-radius:12px;padding:18px;">
+          <h3 style="margin:0 0 8px;color:#146c19;font-size:16px;">HQ Desk Officer</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:#333;">
+            <li>Registers Kenyan diplomatic missions worldwide.</li>
+            <li>Assigns Heads of Mission and Honorary Consuls.</li>
+            <li>Issues initial appointment contracts (v1).</li>
+          </ul>
+        </div>
+        <div style="background:#fff;border:1px solid #dfe4df;border-top:4px solid #146c19;border-radius:12px;padding:18px;">
+          <h3 style="margin:0 0 8px;color:#146c19;font-size:16px;">HQ Director</h3>
+          <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:#333;">
+            <li>Approves or rejects contract renewal cases (v1 &rarr; v2).</li>
+            <li>Runs automated 90/60/30-day expiry alert scans.</li>
+            <li>Inspects immutable audit logs &amp; exports CSV/PDF reports.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

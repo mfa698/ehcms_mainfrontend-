@@ -1,695 +1,142 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in | e-HCMS</title>
-
-  <!-- Fonts (needs internet while developing) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Portal | e-HCMS</title>
+  <link rel="stylesheet" href="css/common.css">
   <style>
-    :root {
-      --beige: #f4f0e6;
-      --green: #0f6a1b;
-      --green-dark: #0a5214;
-      --green-link: #1b6b27;
-      --text: #1b1b1b;
-      --input-border: #b9b9b9;
-      --error: #b3261e;
-
-      /* How much beige covers the background image.
-         0 = image shown fully, 1 = image completely hidden. */
-      --bg-overlay: 0.82;
-
-      /* BACKGROUND IMAGE SIZE AND POSITION (change these two lines to adjust)
-         Size:     "auto 75%" = medium. Smaller number = smaller image (60%, 50%...)
-         Position: "center 15%" = centered across, near the top.
-                   Bigger second number moves it down (30%, 50%...) */
-      --bg-size: auto 75%;
-      --bg-position: center 15%;
-
-      --page-pad: clamp(16px, 4vw, 48px);
+    .hub-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e0e4e0;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
+    .hub-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      color: #14551b;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+    .hub-brand img { height: 42px; }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .portal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #e0e4e0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
-      font-family: "Roboto", Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--beige);
-      /* the image itself is added by the script at the bottom */
-      background-size: var(--bg-size);
-      background-position: var(--bg-position);
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      isolation: isolate;
-      position: relative;
-    }
-
-    /* beige wash that fades the background image */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(244, 240, 230, var(--bg-overlay));
-      z-index: -1;
-    }
-
-    a { color: inherit; }
-
-    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    /* ---------------- Page centre ---------------- */
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px var(--page-pad);
-    }
-
-    /* ---------------- Login card ---------------- */
-    .login-card {
-      width: 100%;
-      max-width: 340px;
-      padding: 30px 22px 28px;
-      background: rgba(255, 255, 255, 0.82);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 16px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.15);
-    }
-
-    .brand {
-      display: block;
-      text-align: center;
-      margin-bottom: 22px;
-      text-decoration: none;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .brand-mark { width: 54px; height: 40px; flex-shrink: 0; }
-
-    .brand-mark img { width: 54px; height: 40px; object-fit: contain; display: none; }
-
-    .brand-title {
-      font-family: "Merriweather", Georgia, serif;
-      font-weight: 900;
-      font-size: 36px;
-      line-height: 1;
-      color: var(--green);
-    }
-
-    .brand-sub {
-      margin: 8px 0 0;
-      font-family: "Merriweather", Georgia, serif;
-      font-size: 13px;
-      color: #222222;
-    }
-
-    /* ---------------- Form ---------------- */
-    .field { position: relative; margin-bottom: 14px; }
-
-    .field svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      width: 20px;
-      height: 20px;
-      transform: translateY(-50%);
-      stroke: #555555;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      pointer-events: none;
-    }
-
-    .field input {
-      width: 100%;
-      height: 48px;
-      padding: 0 14px 0 44px;
-      font-family: inherit;
-      font-size: 16px;
-      color: var(--text);
-      background: #ffffff;
-      border: 1px solid var(--input-border);
-      border-radius: 8px;
-    }
-
-    .field input::placeholder { color: #6b6b6b; }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(15, 106, 27, 0.2);
-    }
-
-    .field input[aria-invalid="true"] { border-color: var(--error); }
-
-    .forgot {
-      display: block;
-      width: fit-content;
-      margin: 4px 0 18px auto;
-      font-size: 15px;
-      color: var(--green-link);
-      text-decoration: none;
-    }
-
-    .forgot:hover { text-decoration: underline; }
-
-    .btn-login {
-      width: 100%;
-      height: 46px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #ffffff;
-      background: linear-gradient(#17802a, var(--green-dark));
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(10, 82, 20, 0.35);
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-login:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .btn-login:disabled { opacity: 0.7; cursor: wait; transform: none; }
-
-    .form-message {
-      min-height: 20px;
-      margin: 14px 0 0;
-      font-size: 14px;
-      line-height: 1.4;
-      text-align: center;
-    }
-
-    .demo-hint { margin: 12px 0 0; padding: 8px 12px; font-size: 13px; line-height: 1.4; color: #5c4400; background: #fff3cd; border-radius: 8px; }
-    [hidden] { display: none !important; }
-    .form-message.error { color: var(--error); }
-    .form-message.info  { color: var(--green-link); }
-
-    /* ---------------- Footer ---------------- */
-    .site-footer {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      margin: 0 var(--page-pad);
-      padding: 16px 0 18px;
-      border-top: 1px solid rgba(0, 0, 0, 0.15);
-      font-size: 15px;
-    }
-
-    .site-footer a { color: var(--text); }
-
-    .footer-right a:last-child { color: var(--green-link); }
-
-    .ext-icon {
-      width: 12px;
-      height: 12px;
-      margin-left: 3px;
-      vertical-align: -1px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
-    @media (max-width: 480px) {
-      .site-footer { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn-login { transition: none; }
-      .btn-login:hover { transform: none; }
-    }
-      .field { position: relative; }
-    .pw-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px; color: #555; padding: 4px; line-height: 1; }
-    .field input[type="password"], .field input.pw-shown { padding-right: 40px; }
-      .split-wrap {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-      max-width: 1080px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    .roles-panel h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      color: #14551b;
-    }
-    .roles-panel .sub {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: #4a4a4a;
-    }
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .role-tile {
-      background: #ffffff;
-      border: 2px solid #e0e4e0;
-      border-radius: 12px;
-      padding: 16px;
-      text-align: left;
+      text-decoration: none;
+      color: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .role-tile:hover {
+    .portal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(20, 85, 27, 0.14);
       border-color: #14551b;
-      transform: translateY(-2px);
     }
-    .role-tile.active {
-      border-color: #14551b;
-      background: #f2f9f2;
-      box-shadow: 0 6px 18px rgba(20, 85, 27, 0.14);
-    }
-    .role-tile .r-badge {
+    .portal-tag {
       display: inline-block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: #e8f3e9;
       color: #14551b;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
-    .role-tile.active .r-badge {
+    .portal-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      color: #14551b;
+    }
+    .portal-card p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #444444;
+    }
+    .portal-cta {
       background: #14551b;
       color: #ffffff;
-    }
-    .role-tile h3 {
-      margin: 0 0 6px;
-      font-size: 15.5px;
-      color: #14551b;
-    }
-    .role-tile p {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: #555555;
-    }
-    .selected-portal-pill {
-      background: #e8f3e9;
-      border: 1px solid #b7d8ba;
-      color: #14551b;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
       text-align: center;
-    }
-    @media (max-width: 880px) {
-      .split-wrap { grid-template-columns: 1fr; }
-      .role-grid { grid-template-columns: 1fr; }
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
+  <header class="hub-header">
+    <div class="hub-brand">
+      <img src="images/logo.png.png" alt="Kenya Coat of Arms" onerror="this.style.display='none'">
+      <span>Ministry of Foreign and Diaspora Affairs &mdash; e-HCMS</span>
+    </div>
+  </header>
+  <div class="flag-strip"></div>
 
-  <main>
-    <div class="split-wrap">
-      <section class="roles-panel">
-        <h1>e-HCMS Operational Portals</h1>
-        <p class="sub">Click your designated role on the left, then sign in with your Work ID and password.</p>
-        <div class="role-grid" id="roleSelectorGrid">
-          <button type="button" class="role-tile active" data-role="consul" data-label="Honorary Consul Portal">
-            <span class="r-badge">Honorary Consul</span>
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <h1>Electronic Honorary Consul Management System</h1>
+        <p>Select your designated role below to proceed directly to your login portal.</p>
+      </div>
+
+      <div class="hub-grid">
+        <a class="portal-card" href="login.html?role=consul">
+          <div>
+            <span class="portal-tag">Honorary Consul</span>
             <h3>Honorary Consul Portal</h3>
-            <p>View mission &amp; contract status, log activities, and submit quarterly reports.</p>
-          </button>
-          <button type="button" class="role-tile" data-role="ambassador" data-label="Head of Mission Portal">
-            <span class="r-badge">Head of Mission</span>
+            <p>Access your consular dashboard, view contract status, log diplomatic activities, and submit quarterly reports.</p>
+          </div>
+          <div class="portal-cta">Continue as Honorary Consul &rarr;</div>
+        </a>
+
+        <a class="portal-card" href="login.html?role=ambassador">
+          <div>
+            <span class="portal-tag">Head of Mission</span>
             <h3>Head of Mission Portal</h3>
-            <p>Supervise consuls, endorse quarterly reports, and submit renewal recommendations.</p>
-          </button>
-          <button type="button" class="role-tile" data-role="officer" data-label="HQ Desk Officer Portal">
-            <span class="r-badge">HQ Desk Officer</span>
+            <p>Supervise Honorary Consuls under your mission jurisdiction, endorse quarterly reports, and submit renewal recommendations.</p>
+          </div>
+          <div class="portal-cta">Continue as Head of Mission &rarr;</div>
+        </a>
+
+        <a class="portal-card" href="login.html?role=officer">
+          <div>
+            <span class="portal-tag">HQ Desk Officer</span>
             <h3>Missions &amp; Contract Registry</h3>
-            <p>Register diplomatic missions, assign consuls, and issue initial contracts.</p>
-          </button>
-          <button type="button" class="role-tile" data-role="manager" data-label="HQ Director Portal">
-            <span class="r-badge">HQ Director</span>
+            <p>Register diplomatic missions, assign Heads of Mission and Honorary Consuls, and issue initial appointment contracts.</p>
+          </div>
+          <div class="portal-cta">Continue as HQ Desk Officer &rarr;</div>
+        </a>
+
+        <a class="portal-card" href="login.html?role=manager">
+          <div>
+            <span class="portal-tag">HQ Director</span>
             <h3>Renewals &amp; Audit Governance</h3>
-            <p>Approve renewals, run 90/60/30-day expiry alerts, and export briefings.</p>
-          </button>
-        </div>
-      </section>
-      <div class="login-right-col">
-    <section class="login-card" aria-labelledby="login-title">
-
-      <!-- Brand block -->
-      <a class="brand" href="index.html" aria-label="e-HCMS home">
-        <div class="brand-row">
-          <span class="brand-mark">
-            <!-- Fallback flag icon, replaced automatically if images/login_logo.png exists -->
-            <svg id="fallbackMark" viewBox="0 0 54 40" aria-hidden="true">
-              <rect x="2" y="3"  width="50" height="10" fill="#111111"/>
-              <rect x="2" y="13" width="50" height="1.5" fill="#ffffff"/>
-              <rect x="2" y="14.5" width="50" height="11" fill="#bb0000"/>
-              <rect x="2" y="26" width="50" height="1.5" fill="#ffffff"/>
-              <rect x="2" y="27.5" width="50" height="10" fill="#006600"/>
-              <ellipse cx="27" cy="20" rx="6" ry="9" fill="#bb0000" stroke="#ffffff" stroke-width="1.5"/>
-              <rect x="20" y="19" width="14" height="2" fill="#111111"/>
-            </svg>
-            <img id="loginLogo" alt="">
-          </span>
-          <span class="brand-title" id="login-title">e-HCMS</span>
-        </div>
-        <p class="brand-sub">Honorary Consul Management System.</p>
-      </a>
-
-      <!-- Login form -->
-      <form id="loginForm" novalidate>
-        <div class="field" id="workIdField">
-          <label class="sr-only" for="workId">Work ID</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <circle cx="9" cy="11" r="2"/>
-            <path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13h4"/>
-          </svg>
-          <input type="text" id="workId" name="workId" placeholder="Work ID"
-                 autocomplete="username" autocapitalize="characters" spellcheck="false" required>
-        </div>
-
-        <div class="field" id="passwordField">
-          <label class="sr-only" for="password">Password</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="5" y="11" width="14" height="10" rx="2"/>
-            <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-            <circle cx="12" cy="16" r="1"/>
-          </svg>
-          <input type="password" id="password" name="password" placeholder="Password"
-                 autocomplete="current-password" required><button type="button" class="pw-eye" onclick="toggleLoginPw('password', this)" title="Show/Hide Password">&#128065;</button>
-        </div>
-
-        <div class="field" id="otpField" hidden>
-          <label class="sr-only" for="otpCode">SMS verification code</label>
-          <input type="text" id="otpCode" name="otpCode" placeholder="6-digit Email / SMS code"
-                 inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-        </div>
-        <p class="form-message info" id="otpHint" hidden></p>
-
-        <div id="passwordSetupFields" hidden>
-          <div class="field">
-            <label class="sr-only" for="newPassword">New password</label>
-            <input type="password" id="newPassword" name="newPassword" placeholder="New password"
-                   autocomplete="new-password"><button type="button" class="pw-eye" onclick="toggleLoginPw('newPassword', this)" title="Show/Hide Password">&#128065;</button>
+            <p>Approve contract renewals, run 90/60/30-day expiry alert scans, inspect audit logs, and export governance briefings.</p>
           </div>
-          <div class="field">
-            <label class="sr-only" for="confirmPassword">Confirm new password</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password"
-                   autocomplete="new-password"><button type="button" class="pw-eye" onclick="toggleLoginPw('confirmPassword', this)" title="Show/Hide Password">&#128065;</button>
-          </div>
-        </div>
-
-        <a class="forgot" id="forgotLink" href="#">Forgot Password?</a>
-        <a class="forgot" id="backToLoginLink" href="#" hidden>Back to Log In</a>
-
-        <button type="submit" class="btn-login" id="loginBtn">Log in</button>
-
-        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-        <p class="demo-hint" id="demoHint" hidden>Demo mode: use a Work ID starting with <strong>HOM</strong> (for example HOM001) to enter as Head of Mission. Any other Work ID enters as Honorary Consul.</p>
-      </form>
-    </section>
-        </div>
+          <div class="portal-cta">Continue as HQ Director &rarr;</div>
+        </a>
+      </div>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <a href="accessibility.html">Accessibility Statement</a>
-    <div class="footer-right">
-      <a href="help.html">Help Center
-        <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
-        </svg></a>
-      &nbsp;|&nbsp;
-      <a href="contact.html">Contact</a>
-    </div>
-  </footer>
-
-  <!-- All backend talking happens in this one file -->
-  <script src="js/api.js"></script>
-  <script>
-    var ROLE_LABELS = {
-      consul: "Honorary Consul Portal",
-      ambassador: "Head of Mission Portal",
-      officer: "HQ Desk Officer Portal",
-      manager: "HQ Director Portal"
-    };
-    var selectedRole = new URLSearchParams(window.location.search).get("role") || "";
-    if (ROLE_LABELS[selectedRole] && document.getElementById("roleBanner")) {
-      document.getElementById("roleBanner").hidden = false;
-      document.getElementById("roleBannerText").textContent = "Signing in to: " + ROLE_LABELS[selectedRole];
-    }
-    var form = document.getElementById("loginForm");
-    var userEl = document.getElementById("workId");
-    var passEl = document.getElementById("password");
-    var btn = document.getElementById("loginBtn");
-    var message = document.getElementById("formMessage");
-    var workIdField = document.getElementById("workIdField");
-    var passwordField = document.getElementById("passwordField");
-    var otpField = document.getElementById("otpField");
-    var otpCode = document.getElementById("otpCode");
-    var otpHint = document.getElementById("otpHint");
-    var passwordSetupFields = document.getElementById("passwordSetupFields");
-    var newPassword = document.getElementById("newPassword");
-    var confirmPassword = document.getElementById("confirmPassword");
-    var forgotLink = document.getElementById("forgotLink");
-    var backToLoginLink = document.getElementById("backToLoginLink");
-    var loginStep = "credentials";
-    var pendingChallengeId = null;
-
-    var demoHint = document.getElementById("demoHint");
-    if (demoHint && typeof API_CONFIG !== "undefined") demoHint.hidden = !API_CONFIG.USE_MOCK;
-
-    function toggleLoginPw(id, eyeBtn) {
-      var el = document.getElementById(id);
-      if (!el) return;
-      var show = el.type === "password";
-      el.type = show ? "text" : "password";
-      el.classList.toggle("pw-shown", show);
-      if (eyeBtn) eyeBtn.style.color = show ? "#2f9e2f" : "#555";
-    }
-
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = "form-message " + (type || "info");
-    }
-
-    function setLoginStep(step) {
-      loginStep = step;
-      workIdField.hidden = (step !== "credentials" && step !== "forgot");
-      passwordField.hidden = (step === "otp" || step === "forgot" || step === "reset");
-      otpField.hidden = (step !== "otp" && step !== "reset");
-      otpHint.hidden = (step !== "otp" && step !== "reset");
-      passwordSetupFields.hidden = (step !== "password" && step !== "reset");
-      if (forgotLink) forgotLink.hidden = (step !== "credentials");
-      if (backToLoginLink) backToLoginLink.hidden = (step !== "forgot" && step !== "reset");
-      btn.textContent = step === "otp" ? "Verify code"
-        : step === "password" ? "Set password"
-        : step === "forgot" ? "Send Reset Code"
-        : step === "reset" ? "Reset Password" : "Log in";
-      otpCode.placeholder = step === "reset" ? "6-digit reset code" : "6-digit SMS code";
-      if (step === "password") passEl.placeholder = "Current temporary password";
-      if (step === "credentials") passEl.placeholder = "Password";
-    }
-
-    if (forgotLink) {
-      forgotLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        showMessage("", "info");
-        setLoginStep("forgot");
-        userEl.focus();
-      });
-    }
-
-    if (backToLoginLink) {
-      backToLoginLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        showMessage("", "info");
-        setLoginStep("credentials");
-      });
-    }
-
-    function finishLogin(session) {
-      var home = Api.homeFor(session.user && session.user.role);
-      if (home) {
-        window.location.href = home;
-        return;
-      }
-      Api.logout();
-      showMessage("Your account is authenticated, but this role does not have a frontend page yet.", "error");
-      btn.disabled = false;
-      setLoginStep("credentials");
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      btn.disabled = true;
-      showMessage("", "info");
-
-      var request;
-      if (loginStep === "forgot") {
-        var wid = userEl.value.trim();
-        if (!wid) { showMessage("Enter your Work ID first.", "error"); btn.disabled = false; return; }
-        btn.textContent = "Sending...";
-        request = fetch((API_CONFIG.BASE_URL || "http://127.0.0.1:8000") + "/api/auth/forgot-password/", {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ work_id: wid })
-        }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.detail || "Failed"); return d; }); })
-          .then(function (d) {
-            otpHint.textContent = d.detail || "Enter the 6-digit reset code sent to your phone.";
-            otpCode.value = ""; newPassword.value = ""; confirmPassword.value = "";
-            setLoginStep("reset");
-            showMessage("Reset code sent.", "info");
-            return null;
-          });
-      } else if (loginStep === "reset") {
-        var wid2 = userEl.value.trim(), code = otpCode.value.trim(), npw = newPassword.value, cpw = confirmPassword.value;
-        if (!code || !npw || npw !== cpw) {
-          showMessage(!code ? "Enter the 6-digit reset code." : (npw !== cpw ? "Passwords do not match." : "Enter a new password."), "error");
-          btn.disabled = false; return;
-        }
-        btn.textContent = "Resetting...";
-        request = fetch((API_CONFIG.BASE_URL || "http://127.0.0.1:8000") + "/api/auth/reset-password/", {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ work_id: wid2, code: code, new_password: npw })
-        }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.detail || "Reset failed"); return d; }); })
-          .then(function (d) {
-            setLoginStep("credentials");
-            passEl.value = "";
-            showMessage(d.detail || "Password reset! Log in with your new password.", "info");
-            return null;
-          });
-      } else if (loginStep === "credentials") {
-        var workId = userEl.value.trim();
-        var password = passEl.value;
-        if (!workId || !password) {
-          showMessage(!workId ? "Enter your Work ID." : "Enter your password.", "error");
-          btn.disabled = false;
-          (!workId ? userEl : passEl).focus();
-          return;
-        }
-        btn.textContent = "Logging in...";
-        request = Api.login(workId, password).then(function (result) {
-          if (result.requiresOtp) {
-            pendingChallengeId = result.challengeId;
-            otpHint.textContent = "Enter the 6-digit verification code sent to your registered email and phone (" + (result.phoneNumber || "") + ").";
-            setLoginStep("otp");
-            showMessage("A verification code has been sent.", "info");
-            otpCode.focus();
-            return null;
-          }
-          if (result.requiresPasswordChange) {
-            setLoginStep("password");
-            showMessage("Set your new permanent password to continue.", "info");
-            newPassword.focus();
-            return null;
-          }
-          finishLogin(result.session);
-          return null;
-        });
-      } else if (loginStep === "otp") {
-        var otp = otpCode.value.trim();
-        if (!otp) {
-          showMessage("Enter the verification code.", "error");
-          btn.disabled = false;
-          otpCode.focus();
-          return;
-        }
-        btn.textContent = "Verifying...";
-        request = Api.verifyOtp(pendingChallengeId, otp).then(function (session) {
-          finishLogin(session);
-          return null;
-        });
-      } else {
-        var curPw = passEl.value;
-        var np = newPassword.value;
-        var cp = confirmPassword.value;
-        if (!curPw || !np || np !== cp) {
-          showMessage(!curPw ? "Enter your temporary password." : (np !== cp ? "Passwords do not match." : "Enter a new password."), "error");
-          btn.disabled = false;
-          return;
-        }
-        btn.textContent = "Saving...";
-        request = Api.changePassword(curPw, np, cp).then(function () {
-          setLoginStep("credentials");
-          passEl.value = "";
-          showMessage("Password updated. Log in with your new password.", "info");
-          return null;
-        });
-      }
-
-      request.catch(function (err) {
-        showMessage((err && err.message) || "Could not complete request.", "error");
-      }).finally(function () {
-        btn.disabled = false;
-        setLoginStep(loginStep);
-      });
-    });
-
-    (function () {
-      var img = document.getElementById("loginLogo");
-      var svg = document.getElementById("fallbackMark");
-      if (!img) return;
-      img.onload = function () { img.style.display = "block"; if (svg) svg.style.display = "none"; };
-      img.src = "images/login_logo.png";
-    })();
-  </script>
-  <script>
-    (function () {
-      var tiles = document.querySelectorAll(".role-tile");
-      var pill = document.getElementById("selectedPortalPill");
-      var widInput = document.getElementById("workId") || document.querySelector('input[type="text"]');
-      function selectTile(tile) {
-        tiles.forEach(function (t) { t.classList.remove("active"); });
-        tile.classList.add("active");
-        if (pill) pill.textContent = "Signing in to: " + tile.getAttribute("data-label");
-        if (widInput) widInput.focus();
-      }
-      var paramRole = new URLSearchParams(window.location.search).get("role");
-      tiles.forEach(function (tile) {
-        tile.addEventListener("click", function () { selectTile(tile); });
-        if (paramRole && tile.getAttribute("data-role") === paramRole) selectTile(tile);
-      });
-    })();
-  </script>
 </body>
 </html>

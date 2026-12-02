@@ -1,473 +1,94 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log in | e-HCMS</title>
-
-  <!-- Fonts (needs internet while developing) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --beige: #f4f0e6;
-      --green: #0f6a1b;
-      --green-dark: #0a5214;
-      --green-link: #1b6b27;
-      --text: #1b1b1b;
-      --input-border: #b9b9b9;
-      --error: #b3261e;
-
-      /* How much beige covers the background image.
-         0 = image shown fully, 1 = image completely hidden. */
-      --bg-overlay: 0.82;
-
-      /* BACKGROUND IMAGE SIZE AND POSITION (change these two lines to adjust)
-         Size:     "auto 75%" = medium. Smaller number = smaller image (60%, 50%...)
-         Position: "center 15%" = centered across, near the top.
-                   Bigger second number moves it down (30%, 50%...) */
-      --bg-size: auto 75%;
-      --bg-position: center 15%;
-
-      --page-pad: clamp(16px, 4vw, 48px);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      font-family: "Roboto", Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--beige);
-      /* the image itself is added by the script at the bottom */
-      background-size: var(--bg-size);
-      background-position: var(--bg-position);
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      isolation: isolate;
-      position: relative;
-    }
-
-    /* beige wash that fades the background image */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(244, 240, 230, var(--bg-overlay));
-      z-index: -1;
-    }
-
-    a { color: inherit; }
-
-    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    /* ---------------- Page centre ---------------- */
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px var(--page-pad);
-    }
-
-    /* ---------------- Login card ---------------- */
-    .login-card {
-      width: 100%;
-      max-width: 340px;
-      padding: 30px 22px 28px;
-      background: rgba(255, 255, 255, 0.82);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 16px;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.15);
-    }
-
-    .brand {
-      display: block;
-      text-align: center;
-      margin-bottom: 22px;
-      text-decoration: none;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .brand-mark { width: 54px; height: 40px; flex-shrink: 0; }
-
-    .brand-mark img { width: 54px; height: 40px; object-fit: contain; display: none; }
-
-    .brand-title {
-      font-family: "Merriweather", Georgia, serif;
-      font-weight: 900;
-      font-size: 36px;
-      line-height: 1;
-      color: var(--green);
-    }
-
-    .brand-sub {
-      margin: 8px 0 0;
-      font-family: "Merriweather", Georgia, serif;
-      font-size: 13px;
-      color: #222222;
-    }
-
-    /* ---------------- Form ---------------- */
-    .field { position: relative; margin-bottom: 14px; }
-
-    .field svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      width: 20px;
-      height: 20px;
-      transform: translateY(-50%);
-      stroke: #555555;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      pointer-events: none;
-    }
-
-    .field input {
-      width: 100%;
-      height: 48px;
-      padding: 0 14px 0 44px;
-      font-family: inherit;
-      font-size: 16px;
-      color: var(--text);
-      background: #ffffff;
-      border: 1px solid var(--input-border);
-      border-radius: 8px;
-    }
-
-    .field input::placeholder { color: #6b6b6b; }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(15, 106, 27, 0.2);
-    }
-
-    .field input[aria-invalid="true"] { border-color: var(--error); }
-
-    .forgot {
-      display: block;
-      width: fit-content;
-      margin: 4px 0 18px auto;
-      font-size: 15px;
-      color: var(--green-link);
-      text-decoration: none;
-    }
-
-    .forgot:hover { text-decoration: underline; }
-
-    .btn-login {
-      width: 100%;
-      height: 46px;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #ffffff;
-      background: linear-gradient(#17802a, var(--green-dark));
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(10, 82, 20, 0.35);
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .btn-login:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .btn-login:disabled { opacity: 0.7; cursor: wait; transform: none; }
-
-    .form-message {
-      min-height: 20px;
-      margin: 14px 0 0;
-      font-size: 14px;
-      line-height: 1.4;
-      text-align: center;
-    }
-
-    .demo-hint { margin: 12px 0 0; padding: 8px 12px; font-size: 13px; line-height: 1.4; color: #5c4400; background: #fff3cd; border-radius: 8px; }
-    [hidden] { display: none !important; }
-    .form-message.error { color: var(--error); }
-    .form-message.info  { color: var(--green-link); }
-
-    /* ---------------- Footer ---------------- */
-    .site-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 24px;
-      margin: 0 var(--page-pad);
-      padding: 16px 0 18px;
-      border-top: 1px solid rgba(0, 0, 0, 0.15);
-      font-size: 15px;
-    }
-
-    .site-footer a { color: var(--text); }
-
-    .footer-right a:last-child { color: var(--green-link); }
-
-    .ext-icon {
-      width: 12px;
-      height: 12px;
-      margin-left: 3px;
-      vertical-align: -1px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
-    @media (max-width: 480px) {
-      .site-footer { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .btn-login { transition: none; }
-      .btn-login:hover { transform: none; }
-    }
-      .field { position: relative; }
-    .pw-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px; color: #555; padding: 4px; line-height: 1; }
-    .field input[type="password"], .field input.pw-shown { padding-right: 40px; }
-      .split-wrap {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-      max-width: 1080px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px;
-    }
-    .roles-panel h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      color: #14551b;
-    }
-    .roles-panel .sub {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: #4a4a4a;
-    }
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .role-tile {
-      background: #ffffff;
-      border: 2px solid #e0e4e0;
-      border-radius: 12px;
-      padding: 16px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-    }
-    .role-tile:hover {
-      border-color: #14551b;
-      transform: translateY(-2px);
-    }
-    .role-tile.active {
-      border-color: #14551b;
-      background: #f2f9f2;
-      box-shadow: 0 6px 18px rgba(20, 85, 27, 0.14);
-    }
-    .role-tile .r-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #e8f3e9;
-      color: #14551b;
-      margin-bottom: 8px;
-    }
-    .role-tile.active .r-badge {
-      background: #14551b;
-      color: #ffffff;
-    }
-    .role-tile h3 {
-      margin: 0 0 6px;
-      font-size: 15.5px;
-      color: #14551b;
-    }
-    .role-tile p {
-      margin: 0;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: #555555;
-    }
-    .selected-portal-pill {
-      background: #e8f3e9;
-      border: 1px solid #b7d8ba;
-      color: #14551b;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-    @media (max-width: 880px) {
-      .split-wrap { grid-template-columns: 1fr; }
-      .role-grid { grid-template-columns: 1fr; }
-    }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f6f2e9 linear-gradient(rgba(246,242,233,0.86),rgba(246,242,233,0.86)),url("images/coat%20_of_arms.png.png") center/520px no-repeat; display:flex; justify-content:center; align-items:center; padding:24px; }
+    .split-card { width:100%; max-width:960px; min-height:520px; background:#fff; border-radius:18px; box-shadow:0 18px 45px rgba(0,0,0,0.12); display:grid; grid-template-columns:350px 1fr; overflow:hidden; }
+    .left-panel { background:#146c19; color:#fff; padding:36px 28px; display:flex; flex-direction:column; }
+    .brand-top { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+    .brand-top svg { width:52px; height:38px; flex-shrink:0; border-radius:3px; }
+    .brand-top h1 { margin:0; font-family:Georgia,serif; font-size:32px; color:#fff; }
+    .brand-tagline { margin:0 0 32px; font-size:13.5px; color:rgba(255,255,255,0.9); }
+    .select-label { margin:0 0 14px; font-size:14px; font-weight:500; }
+    .portal-btn { width:100%; display:flex; align-items:center; gap:14px; padding:15px 18px; margin-bottom:14px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.45); background:transparent; color:#fff; font-size:15.5px; font-weight:600; cursor:pointer; text-align:left; transition:all 0.15s; }
+    .portal-btn svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; flex-shrink:0; }
+    .portal-btn:hover { background:rgba(255,255,255,0.12); border-color:#fff; }
+    .portal-btn.active { background:#fff; color:#146c19; border-color:#fff; box-shadow:0 6px 16px rgba(0,0,0,0.14); }
+    .right-panel { padding:48px 54px; display:flex; flex-direction:column; justify-content:center; background:rgba(255,255,255,0.96); }
+    .portal-heading { margin:0 0 6px; font-size:27px; font-weight:700; color:#141414; }
+    .portal-sub { margin:0 0 28px; font-size:15px; color:#555; }
+    .field-group { margin-bottom:18px; }
+    .field-label { display:block; font-size:13.5px; font-weight:600; color:#222; margin-bottom:7px; }
+    .input-wrap { position:relative; display:flex; align-items:center; }
+    .input-wrap input { width:100%; height:48px; padding:0 42px 0 14px; border:1.5px solid #cfd4cf; border-radius:10px; font-size:15px; outline:none; }
+    .input-wrap input:focus { border-color:#146c19; box-shadow:0 0 0 3px rgba(20,108,25,0.12); }
+    .pw-eye { position:absolute; right:12px; background:none; border:none; cursor:pointer; font-size:16px; color:#555; }
+    .forgot-row { display:flex; justify-content:flex-end; margin:-8px 0 18px; }
+    .forgot-row a { font-size:13.5px; color:#146c19; font-weight:600; text-decoration:none; }
+    .btn-submit { width:100%; height:48px; background:#146c19; color:#fff; border:none; border-radius:10px; font-size:15px; font-weight:700; letter-spacing:0.04em; cursor:pointer; }
+    .btn-secondary { width:100%; height:42px; margin-top:10px; background:#f2f4f2; color:#222; border:1px solid #d0d5d0; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; }
+    .status { margin-top:14px; font-size:14px; min-height:20px; color:#b3261e; }
+    .status.ok, .status.info { color:#146c19; }
+    .bottom-links { margin-top:18px; font-size:13px; display:flex; gap:16px; }
+    .bottom-links a { color:#146c19; text-decoration:none; font-weight:600; }
+    [hidden] { display:none !important; }
+    @media (max-width:820px) { .split-card { grid-template-columns:1fr; } .right-panel { padding:32px 24px; } }
   </style>
 </head>
 <body>
-
-  <main>
-    <div class="split-wrap">
-      <section class="roles-panel">
-        <h1>e-HCMS Operational Portals</h1>
-        <p class="sub">Click your designated role on the left, then sign in with your Work ID and password.</p>
-        <div class="role-grid" id="roleSelectorGrid">
-          <button type="button" class="role-tile active" data-role="consul" data-label="Honorary Consul Portal">
-            <span class="r-badge">Honorary Consul</span>
-            <h3>Honorary Consul Portal</h3>
-            <p>View mission &amp; contract status, log activities, and submit quarterly reports.</p>
-          </button>
-          <button type="button" class="role-tile" data-role="ambassador" data-label="Head of Mission Portal">
-            <span class="r-badge">Head of Mission</span>
-            <h3>Head of Mission Portal</h3>
-            <p>Supervise consuls, endorse quarterly reports, and submit renewal recommendations.</p>
-          </button>
-          <button type="button" class="role-tile" data-role="officer" data-label="HQ Desk Officer Portal">
-            <span class="r-badge">HQ Desk Officer</span>
-            <h3>Missions &amp; Contract Registry</h3>
-            <p>Register diplomatic missions, assign consuls, and issue initial contracts.</p>
-          </button>
-          <button type="button" class="role-tile" data-role="manager" data-label="HQ Director Portal">
-            <span class="r-badge">HQ Director</span>
-            <h3>Renewals &amp; Audit Governance</h3>
-            <p>Approve renewals, run 90/60/30-day expiry alerts, and export briefings.</p>
-          </button>
-        </div>
-      </section>
-      <div class="login-right-col">
-    <section class="login-card" aria-labelledby="login-title">
-
-      <!-- Brand block -->
-      <a class="brand" href="index.html" aria-label="e-HCMS home">
-        <div class="brand-row">
-          <span class="brand-mark">
-            <!-- Fallback flag icon, replaced automatically if images/login_logo.png exists -->
-            <svg id="fallbackMark" viewBox="0 0 54 40" aria-hidden="true">
-              <rect x="2" y="3"  width="50" height="10" fill="#111111"/>
-              <rect x="2" y="13" width="50" height="1.5" fill="#ffffff"/>
-              <rect x="2" y="14.5" width="50" height="11" fill="#bb0000"/>
-              <rect x="2" y="26" width="50" height="1.5" fill="#ffffff"/>
-              <rect x="2" y="27.5" width="50" height="10" fill="#006600"/>
-              <ellipse cx="27" cy="20" rx="6" ry="9" fill="#bb0000" stroke="#ffffff" stroke-width="1.5"/>
-              <rect x="20" y="19" width="14" height="2" fill="#111111"/>
-            </svg>
-            <img id="loginLogo" alt="">
-          </span>
-          <span class="brand-title" id="login-title">e-HCMS</span>
-        </div>
-        <p class="brand-sub">Honorary Consul Management System.</p>
-      </a>
-
-      <!-- Login form -->
+  <div class="split-card">
+    <aside class="left-panel">
+      <div class="brand-top">
+        <svg viewBox="0 0 54 40"><rect width="54" height="11" fill="#111"/><rect y="11" width="54" height="2.5" fill="#fff"/><rect y="13.5" width="54" height="13" fill="#bb0000"/><rect y="26.5" width="54" height="2.5" fill="#fff"/><rect y="29" width="54" height="11" fill="#006600"/><ellipse cx="27" cy="20" rx="6.5" ry="10" fill="#bb0000" stroke="#fff" stroke-width="1.5"/><rect x="19" y="19" width="16" height="2" fill="#111"/></svg>
+        <h1>e-HCMS</h1>
+      </div>
+      <p class="brand-tagline">Honorary Consul Management System</p>
+      <p class="select-label">Select your portal</p>
+      <button type="button" class="portal-btn active" data-title="Honorary Consul portal" data-sub="Manage activities and submit quarterly reports."><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg><span>Honorary Consul</span></button>
+      <button type="button" class="portal-btn" data-title="Head of Mission portal" data-sub="Review reports and recommend renewals."><svg viewBox="0 0 24 24"><path d="M6 3v18M6 4h11l-2 4 2 4H6"/></svg><span>Head of Mission</span></button>
+      <button type="button" class="portal-btn" data-title="HQ Governance &amp; Registry" data-sub="Manage missions, contracts, and renewal approvals."><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></svg><span>HQ</span></button>
+    </aside>
+    <section class="right-panel">
+      <h2 class="portal-heading" id="portalHeading">Honorary Consul portal</h2>
+      <p class="portal-sub" id="portalSub">Manage activities and submit quarterly reports.</p>
       <form id="loginForm" novalidate>
-        <div class="field" id="workIdField">
-          <label class="sr-only" for="workId">Work ID</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <circle cx="9" cy="11" r="2"/>
-            <path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14.5 10h4M14.5 13h4"/>
-          </svg>
-          <input type="text" id="workId" name="workId" placeholder="Work ID"
-                 autocomplete="username" autocapitalize="characters" spellcheck="false" required>
-        </div>
-
-        <div class="field" id="passwordField">
-          <label class="sr-only" for="password">Password</label>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="5" y="11" width="14" height="10" rx="2"/>
-            <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-            <circle cx="12" cy="16" r="1"/>
-          </svg>
-          <input type="password" id="password" name="password" placeholder="Password"
-                 autocomplete="current-password" required><button type="button" class="pw-eye" onclick="toggleLoginPw('password', this)" title="Show/Hide Password">&#128065;</button>
-        </div>
-
-        <div class="field" id="otpField" hidden>
-          <label class="sr-only" for="otpCode">SMS verification code</label>
-          <input type="text" id="otpCode" name="otpCode" placeholder="6-digit Email / SMS code"
-                 inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-        </div>
-        <p class="form-message info" id="otpHint" hidden></p>
-
-        <div id="passwordSetupFields" hidden>
-          <div class="field">
-            <label class="sr-only" for="newPassword">New password</label>
-            <input type="password" id="newPassword" name="newPassword" placeholder="New password"
-                   autocomplete="new-password"><button type="button" class="pw-eye" onclick="toggleLoginPw('newPassword', this)" title="Show/Hide Password">&#128065;</button>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="confirmPassword">Confirm new password</label>
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password"
-                   autocomplete="new-password"><button type="button" class="pw-eye" onclick="toggleLoginPw('confirmPassword', this)" title="Show/Hide Password">&#128065;</button>
-          </div>
-        </div>
-
-        <a class="forgot" id="forgotLink" href="#">Forgot Password?</a>
-        <a class="forgot" id="backToLoginLink" href="#" hidden>Back to Log In</a>
-
-        <button type="submit" class="btn-login" id="loginBtn">Log in</button>
-
-        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-        <p class="demo-hint" id="demoHint" hidden>Demo mode: use a Work ID starting with <strong>HOM</strong> (for example HOM001) to enter as Head of Mission. Any other Work ID enters as Honorary Consul.</p>
+        <div class="field-group" id="workIdField"><label class="field-label" for="workId">Work ID</label><div class="input-wrap"><input type="text" id="workId" name="workId" placeholder="Work ID" autocomplete="username" autocapitalize="characters" spellcheck="false" required></div></div>
+        <div class="field-group" id="passwordField"><label class="field-label" for="password">Password</label><div class="input-wrap"><input type="password" id="password" name="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="pw-eye" onclick="toggleLoginPw('password', this)">&#128065;</button></div></div>
+        <div class="forgot-row" id="forgotRow"><a href="#" id="forgotPwLink">Forgot Password?</a></div>
+        <div class="field-group" id="otpField" hidden><label class="field-label" for="otpCode">Verification Code</label><div class="input-wrap"><input type="text" id="otpCode" name="otpCode" placeholder="6-digit Email / SMS code" inputmode="numeric" maxlength="6"></div></div>
+        <div class="field-group" id="newPasswordField" hidden><label class="field-label" for="newPassword">New Password</label><div class="input-wrap"><input type="password" id="newPassword" name="newPassword" placeholder="New password (min 8 chars)"><button type="button" class="pw-eye" onclick="toggleLoginPw('newPassword', this)">&#128065;</button></div></div>
+        <div class="field-group" id="confirmPasswordField" hidden><label class="field-label" for="confirmPassword">Confirm New Password</label><div class="input-wrap"><input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password"><button type="button" class="pw-eye" onclick="toggleLoginPw('confirmPassword', this)">&#128065;</button></div></div>
+        <p id="otpHint" style="font-size:13.5px;color:#444;margin:0 0 12px;" hidden></p>
+        <button type="submit" class="btn-submit" id="submitBtn">LOG IN</button>
+        <button type="button" class="btn-secondary" id="backBtn" hidden>Back</button>
+        <p class="status" id="statusMsg" role="status"></p>
       </form>
+      <form id="forgotForm" hidden novalidate>
+        <div class="field-group"><label class="field-label" for="fpWorkId">Work ID</label><div class="input-wrap"><input type="text" id="fpWorkId" placeholder="Enter your Work ID" required></div></div>
+        <div class="field-group" id="fpOtpWrap" hidden><label class="field-label" for="fpOtp">6-Digit Reset Code</label><div class="input-wrap"><input type="text" id="fpOtp" placeholder="6-digit Email / SMS reset code" maxlength="6"></div></div>
+        <div class="field-group" id="fpNewPwWrap" hidden><label class="field-label" for="fpNewPw">New Password</label><div class="input-wrap"><input type="password" id="fpNewPw" placeholder="New Password (min 8 chars)" minlength="8"><button type="button" class="pw-eye" onclick="toggleLoginPw('fpNewPw', this)">&#128065;</button></div></div>
+        <button type="submit" class="btn-submit" id="fpSubmitBtn">SEND RESET CODE</button>
+        <button type="button" class="btn-secondary" id="fpCancelBtn">Back to Login</button>
+        <p class="status" id="fpStatusMsg" role="status"></p>
+      </form>
+      <div class="bottom-links"><a href="index.html">&larr; Back to Home</a><a href="documentation.html">System Documentation</a></div>
     </section>
-        </div>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <a href="accessibility.html">Accessibility Statement</a>
-    <div class="footer-right">
-      <a href="help.html">Help Center
-        <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
-        </svg></a>
-      &nbsp;|&nbsp;
-      <a href="contact.html">Contact</a>
-    </div>
-  </footer>
-
-  <!-- All backend talking happens in this one file -->
-  <script src="js/api.js"></script>
+  </div>
+  <script>
+    document.querySelectorAll(".portal-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".portal-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById("portalHeading").textContent = btn.getAttribute("data-title");
+        document.getElementById("portalSub").textContent = btn.getAttribute("data-sub");
+        document.getElementById("workId").focus();
+      });
+    });
+  </script>
+<script src="js/api.js"></script>
   <script>
     var ROLE_LABELS = {
       consul: "Honorary Consul Portal",
