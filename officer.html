@@ -135,7 +135,21 @@
           opt.textContent = (m.name || "") + " (" + (m.city || "") + ", " + (m.country || "") + ")";
           aMis.appendChild(opt);
           var d = document.createElement("div"); d.className = "row";
-          d.textContent = (m.name || "") + " - " + (m.city || "") + ", " + (m.country || "") + " (HoM: " + (m.head_of_mission_name || "Unassigned") + ")";
+          var lbl = document.createElement("span");
+          lbl.textContent = (m.name || "") + " - " + (m.city || "") + ", " + (m.country || "") + " (HoM: " + (m.head_of_mission_name || "Unassigned") + ")";
+          d.appendChild(lbl);
+          var homPick = document.createElement("select");
+          homPick.style.maxWidth = "240px";
+          homPick.innerHTML = '<option value="">-- Assign Ambassador --</option>';
+          users.filter(function (u) { return u.role === "ambassador"; }).forEach(function (u) {
+            var opt2 = document.createElement("option"); opt2.value = u.id; opt2.textContent = u.full_name;
+            if (String(m.head_of_mission) === String(u.id)) opt2.selected = true;
+            homPick.appendChild(opt2);
+          });
+          homPick.addEventListener("change", function () {
+            staffFetch("/api/contracts/missions/" + m.id + "/", "PATCH", { head_of_mission: homPick.value || null }).then(loadAll);
+          });
+          d.appendChild(homPick);
           mBox.appendChild(d);
         });
       });
