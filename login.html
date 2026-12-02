@@ -353,6 +353,17 @@
   <!-- All backend talking happens in this one file -->
   <script src="js/api.js"></script>
   <script>
+    var ROLE_LABELS = {
+      consul: "Honorary Consul Portal",
+      ambassador: "Head of Mission Portal",
+      officer: "HQ Desk Officer Portal",
+      manager: "HQ Director Portal"
+    };
+    var selectedRole = new URLSearchParams(window.location.search).get("role") || "";
+    if (ROLE_LABELS[selectedRole] && document.getElementById("roleBanner")) {
+      document.getElementById("roleBanner").hidden = false;
+      document.getElementById("roleBannerText").textContent = "Signing in to: " + ROLE_LABELS[selectedRole];
+    }
     var form = document.getElementById("loginForm");
     var userEl = document.getElementById("workId");
     var passEl = document.getElementById("password");
