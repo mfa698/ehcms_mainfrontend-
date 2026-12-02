@@ -2,141 +2,439 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Select Your Portal | e-HCMS</title>
-  <link rel="stylesheet" href="css/common.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EHCMS | Ministry of Foreign and Diaspora Affairs</title>
+
+  <!-- Fonts (needs internet while developing) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+
   <style>
-    .hub-header {
-      background: #ffffff;
-      border-bottom: 1px solid #e0e4e0;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    :root {
+      --green: #2f9e2f;
+      --green-dark: #247a24;
+      --text: #111111;
+      --header-bg: #e3e3e3;
+      --hero-bg: #ececec;
+      --footer-bg: #ebebeb;
+      --border: #555555;
+      --nav-active: #c8c8c8;
+
+      /* How much white covers the background image.
+         0 = image shown fully, 1 = image completely hidden.
+         Raise it to make the background fainter. */
+      --hero-overlay: 0.78;
+
+      --page-pad: clamp(16px, 4vw, 56px);
     }
-    .hub-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      color: #14551b;
-      text-transform: uppercase;
-      font-size: 14px;
-    }
-    .hub-brand img { height: 42px; }
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .portal-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 24px;
-      border: 1px solid #e0e4e0;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
       display: flex;
       flex-direction: column;
+      min-height: 100vh;
+      font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+      color: var(--text);
+      background: var(--hero-bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+
+    /* ---------------- Header ---------------- */
+    .site-header {
+      background: var(--header-bg);
+      padding: 22px var(--page-pad) 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      gap: 16px;
     }
-    .portal-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(20, 85, 27, 0.14);
-      border-color: #14551b;
+
+    .brand { display: flex; align-items: center; gap: 8px; }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
-    .portal-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #e8f3e9;
-      color: #14551b;
-      margin-bottom: 12px;
-    }
-    .portal-card h3 {
-      margin: 0 0 8px;
-      font-size: 19px;
-      color: #14551b;
-    }
-    .portal-card p {
-      margin: 0 0 18px;
-      font-size: 14px;
-      line-height: 1.55;
-      color: #444444;
-    }
-    .portal-cta {
-      background: #14551b;
-      color: #ffffff;
+
+    .brand-name, .ministry-label {
+      font-size: 17px;
+      line-height: 1.15;
       text-align: center;
-      padding: 10px 14px;
+    }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+
+    .ministry-label { text-align: left; }
+
+    .avatar { width: 58px; height: 58px; flex-shrink: 0; }
+
+    /* ---------------- Buttons ---------------- */
+    .btn {
+      display: inline-block;
+      font-family: "Roboto", Arial, sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: #f2f2f2;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { background: #ffffff; }
+
+    .btn-login {
+      padding: 12px 20px;
+      font-size: 16px;
+      text-transform: uppercase;
+      background: #ededed;
+      border-color: #9a9a9a;
+    }
+
+    .btn-cta {
+      padding: 15px 26px;
+      font-size: 16px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 8px 20px rgba(47, 158, 47, 0.35);
+    }
+
+    .btn-cta:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ---------------- Navigation ---------------- */
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 18px 0 16px;
+      font-family: "Roboto", Arial, sans-serif;
+      font-size: 16px;
+    }
+
+    .main-nav a { padding: 8px 14px; border-radius: 6px; }
+
+    .main-nav a:hover { background: #d4d4d4; }
+
+    .main-nav a.active { background: var(--nav-active); }
+
+    /* ---------------- Kenyan flag strip ---------------- */
+    .flag-strip {
+      height: 8px;
+      background: linear-gradient(
+        to bottom,
+        #000000 0,    #000000 2px,
+        #ffffff 2px,  #ffffff 3px,
+        #bb0000 3px,  #bb0000 5px,
+        #ffffff 5px,  #ffffff 6px,
+        #006600 6px,  #006600 8px
+      );
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------------- Hero ---------------- */
+    /* The background image is added by the script at the bottom of the page */
+    .hero {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+      padding: 56px var(--page-pad);
+      background-color: var(--hero-bg);
+      /* Real size/position are set in the script at the bottom (BACKGROUND SETTINGS).
+         These are only fallbacks. */
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      isolation: isolate;
+    }
+
+    /* white wash that fades the background image */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, var(--hero-overlay));
+      z-index: -1;
+    }
+
+    /* The boxed card around the hero text */
+    .hero-card {
+      max-width: 620px;
+      margin-left: clamp(0px, 4vw, 64px);
+      padding: clamp(28px, 4vw, 48px);
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-left: 6px solid var(--green);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-card h1 {
+      margin: 0;
+      font-family: "Roboto", Arial, sans-serif;
+      font-weight: 900;
+      font-size: clamp(56px, 8vw, 84px);
+      line-height: 1;
+      letter-spacing: 1px;
+      color: var(--green);
+    }
+
+    .tagline {
+      margin: 14px 0 18px;
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .description {
+      margin: 0 0 30px;
+      max-width: 28em;
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.5;
+      color: #333333;
+    }
+
+    .hero-emblem { display: flex; justify-content: center; }
+
+    .hero-emblem img {
+      width: min(100%, 340px);
+      height: auto;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.2));
+    }
+
+    /* ---------------- Footer ---------------- */
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding: 18px var(--page-pad);
+      background: var(--footer-bg);
+      border-top: 1px solid #d0d0d0;
+      font-size: 15px;
+    }
+
+    .site-footer p { margin: 0; }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* ---------------- Tablet & mobile ---------------- */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-card { margin-left: 0; max-width: none; }
+      .hero-emblem { order: -1; }
+      .hero-emblem img { width: min(60%, 240px); }
+    }
+
+    @media (max-width: 600px) {
+      .header-top { flex-wrap: wrap; justify-content: center; }
+      .ministry-label { display: none; }
+      .site-footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn-cta:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <header class="hub-header">
-    <div class="hub-brand">
-      <img src="images/logo.png.png" alt="Kenya Coat of Arms" onerror="this.style.display='none'">
-      <span>Ministry of Foreign and Diaspora Affairs &mdash; e-HCMS</span>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand" href="index.html">
+        <!-- No src here on purpose: the script at the bottom finds the file -->
+        <img data-name="logo" alt="Ministry logo" class="brand-logo">
+        <span class="brand-name">ministry of foreign and<br>diaspora affairs</span>
+      </a>
+
+      <div class="header-right">
+        <span class="ministry-label">ministry of foreign<br>and diaspora affairs</span>
+
+        <svg class="avatar" viewBox="0 0 64 64" role="img" aria-label="User profile">
+          <circle cx="32" cy="32" r="32" fill="#d4d4d4"/>
+          <circle cx="32" cy="24" r="10" fill="#8e8e8e"/>
+          <path d="M12 54c0-11 9-18 20-18s20 7 20 18c-5 5-12 8-20 8s-15-3-20-8z" fill="#8e8e8e"/>
+        </svg>
+
+        <a href="login.html" class="btn btn-login">Login</a>
+      </div>
     </div>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="services.html">Services</a>
+        <a href="documentation.html">Documentation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
   </header>
-  <div class="flag-strip"></div>
 
-  <main class="page">
-    <div class="container">
-      <div class="page-head">
-        <h1>Electronic Honorary Consul Management System</h1>
-        <p>Select your designated role below to proceed directly to your login portal.</p>
-      </div>
+  <!-- Kenyan flag strip -->
+  <div class="flag-strip" aria-hidden="true"></div>
 
-      <div class="hub-grid">
-        <a class="portal-card" href="login.html?role=consul">
-          <div>
-            <span class="portal-tag">Honorary Consul</span>
-            <h3>Honorary Consul Portal</h3>
-            <p>Access your consular dashboard, view contract status, log diplomatic activities, and submit quarterly reports.</p>
-          </div>
-          <div class="portal-cta">Continue as Honorary Consul &rarr;</div>
-        </a>
+  <!-- ============ HERO ============ -->
+  <main class="hero" id="hero">
+    <div class="hero-card">
+      <h1>EHCMS</h1>
+      <p class="tagline">A Platform for the Global Kenyan Community</p>
+      <p class="description">
+        Secure, efficient online services for diaspora and consular
+        affairs, connecting Kenyans worldwide.
+      </p>
+      <a href="services.html" class="btn btn-cta">Access EHCMS services</a>
+    </div>
 
-        <a class="portal-card" href="login.html?role=ambassador">
-          <div>
-            <span class="portal-tag">Head of Mission</span>
-            <h3>Head of Mission Portal</h3>
-            <p>Supervise Honorary Consuls under your mission jurisdiction, endorse quarterly reports, and submit renewal recommendations.</p>
-          </div>
-          <div class="portal-cta">Continue as Head of Mission &rarr;</div>
-        </a>
-
-        <a class="portal-card" href="login.html?role=officer">
-          <div>
-            <span class="portal-tag">HQ Desk Officer</span>
-            <h3>Missions &amp; Contract Registry</h3>
-            <p>Register diplomatic missions, assign Heads of Mission and Honorary Consuls, and issue initial appointment contracts.</p>
-          </div>
-          <div class="portal-cta">Continue as HQ Desk Officer &rarr;</div>
-        </a>
-
-        <a class="portal-card" href="login.html?role=manager">
-          <div>
-            <span class="portal-tag">HQ Director</span>
-            <h3>Renewals &amp; Audit Governance</h3>
-            <p>Approve contract renewals, run 90/60/30-day expiry alert scans, inspect audit logs, and export governance briefings.</p>
-          </div>
-          <div class="portal-cta">Continue as HQ Director &rarr;</div>
-        </a>
-      </div>
+    <div class="hero-emblem">
+      <img data-name="coat_of_arms" alt="Kenya coat of arms with the motto Harambee">
     </div>
   </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>Copyright <span id="year">2026</span> Republic of Kenya</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#">Essential links</a>
+      <a href="contact.html">Contact us</a>
+      <a href="#">Government links</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ==========================================================
+       IMAGE FINDER
+       Looks for each image in several likely folders, file name
+       spellings and endings, and uses the first one that loads.
+       The console (F12) prints the path that worked, e.g.
+         Found logo -> images/logo.png
+       Red 404 lines in the console while it searches are normal.
+       Only the "Found" and "Could not find" lines matter.
+       ========================================================== */
+    var FOLDERS = ["images", "image", "Images", "Image", "."];
+    var ENDINGS = [".png", ".PNG", ".jpg", ".jpeg", ".webp", ".png.png"];
+    var cache = {};
+
+    function nameVariants(name) {
+      var list = [
+        name,
+        name.replace(/_/g, "-"),
+        name.replace(/_/g, " "),
+        name.replace(/_/g, ""),
+        name.replace(/s$/, ""),                 // coat_of_arm
+        name.charAt(0).toUpperCase() + name.slice(1),
+        name.toUpperCase(),
+        name + " (1)",
+        name + "-removebg-preview"
+      ];
+      return list.filter(function (n, i) { return list.indexOf(n) === i; });
+    }
+
+    function findImage(name) {
+      if (cache[name]) return cache[name];
+
+      cache[name] = new Promise(function (resolve) {
+        var tries = [];
+        nameVariants(name).forEach(function (variant) {
+          FOLDERS.forEach(function (folder) {
+            ENDINGS.forEach(function (end) {
+              tries.push(folder + "/" + variant + end);
+            });
+          });
+        });
+
+        var i = 0;
+        (function next() {
+          if (i >= tries.length) {
+            console.error("Could not find '" + name + "'. Check the exact file name inside the images folder.");
+            resolve(null);
+            return;
+          }
+          var test = new Image();
+          test.onload = function () {
+            console.log("Found " + name + " -> " + tries[i]);
+            resolve(tries[i]);
+          };
+          test.onerror = function () { i++; next(); };
+          test.src = tries[i];
+        })();
+      });
+
+      return cache[name];
+    }
+
+    // Logo and coat of arms
+    document.querySelectorAll("img[data-name]").forEach(function (img) {
+      var name = img.getAttribute("data-name");
+      findImage(name).then(function (path) {
+        if (path) {
+          img.src = path;
+        } else if (name === "coat_of_arms") {
+          // Fallback: show the logo in the emblem spot so the page is not empty
+          findImage("logo").then(function (logoPath) {
+            if (logoPath) {
+              console.warn("coat_of_arms not found, using the logo image instead.");
+              img.src = logoPath;
+            }
+          });
+        }
+      });
+    });
+
+    /* ==========================================================
+       BACKGROUND SETTINGS  (change ONLY these two lines)
+       size:     "contain" = the whole image fits in the page, nothing cut off.
+                 "cover"   = fills the page but crops and zooms (not wanted).
+                 "auto 85%" = a bit smaller than full height, if "contain" feels big.
+       position: "center" = middle of the page.
+                 "center top" / "right center" if you want to shift it later.
+       ========================================================== */
+    var BG_SIZE     = "contain";
+    var BG_POSITION = "center";
+
+    findImage("background_image").then(function (path) {
+      if (path) {
+        var hero = document.getElementById("hero");
+        hero.style.backgroundImage    = 'url("' + path + '")';
+        hero.style.backgroundRepeat   = "no-repeat";
+        hero.style.backgroundSize     = BG_SIZE;
+        hero.style.backgroundPosition = BG_POSITION;
+        console.log("Background applied -> size: " + BG_SIZE + " | position: " + BG_POSITION);
+      }
+    });
+  </script>
 </body>
 </html>
