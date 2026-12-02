@@ -255,11 +255,125 @@
       .field { position: relative; }
     .pw-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px; color: #555; padding: 4px; line-height: 1; }
     .field input[type="password"], .field input.pw-shown { padding-right: 40px; }
+      .split-wrap {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .roles-panel h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #14551b;
+    }
+    .roles-panel .sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #4a4a4a;
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .role-tile {
+      background: #ffffff;
+      border: 2px solid #e0e4e0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+    .role-tile:hover {
+      border-color: #14551b;
+      transform: translateY(-2px);
+    }
+    .role-tile.active {
+      border-color: #14551b;
+      background: #f2f9f2;
+      box-shadow: 0 6px 18px rgba(20, 85, 27, 0.14);
+    }
+    .role-tile .r-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e8f3e9;
+      color: #14551b;
+      margin-bottom: 8px;
+    }
+    .role-tile.active .r-badge {
+      background: #14551b;
+      color: #ffffff;
+    }
+    .role-tile h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      color: #14551b;
+    }
+    .role-tile p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #555555;
+    }
+    .selected-portal-pill {
+      background: #e8f3e9;
+      border: 1px solid #b7d8ba;
+      color: #14551b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    @media (max-width: 880px) {
+      .split-wrap { grid-template-columns: 1fr; }
+      .role-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
   <main>
+    <div class="split-wrap">
+      <section class="roles-panel">
+        <h1>e-HCMS Operational Portals</h1>
+        <p class="sub">Click your designated role on the left, then sign in with your Work ID and password.</p>
+        <div class="role-grid" id="roleSelectorGrid">
+          <button type="button" class="role-tile active" data-role="consul" data-label="Honorary Consul Portal">
+            <span class="r-badge">Honorary Consul</span>
+            <h3>Honorary Consul Portal</h3>
+            <p>View mission &amp; contract status, log activities, and submit quarterly reports.</p>
+          </button>
+          <button type="button" class="role-tile" data-role="ambassador" data-label="Head of Mission Portal">
+            <span class="r-badge">Head of Mission</span>
+            <h3>Head of Mission Portal</h3>
+            <p>Supervise consuls, endorse quarterly reports, and submit renewal recommendations.</p>
+          </button>
+          <button type="button" class="role-tile" data-role="officer" data-label="HQ Desk Officer Portal">
+            <span class="r-badge">HQ Desk Officer</span>
+            <h3>Missions &amp; Contract Registry</h3>
+            <p>Register diplomatic missions, assign consuls, and issue initial contracts.</p>
+          </button>
+          <button type="button" class="role-tile" data-role="manager" data-label="HQ Director Portal">
+            <span class="r-badge">HQ Director</span>
+            <h3>Renewals &amp; Audit Governance</h3>
+            <p>Approve renewals, run 90/60/30-day expiry alerts, and export briefings.</p>
+          </button>
+        </div>
+      </section>
+      <div class="login-right-col">
     <section class="login-card" aria-labelledby="login-title">
 
       <!-- Brand block -->
@@ -336,6 +450,8 @@
         <p class="demo-hint" id="demoHint" hidden>Demo mode: use a Work ID starting with <strong>HOM</strong> (for example HOM001) to enter as Head of Mission. Any other Work ID enters as Honorary Consul.</p>
       </form>
     </section>
+        </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -555,6 +671,24 @@
       if (!img) return;
       img.onload = function () { img.style.display = "block"; if (svg) svg.style.display = "none"; };
       img.src = "images/login_logo.png";
+    })();
+  </script>
+  <script>
+    (function () {
+      var tiles = document.querySelectorAll(".role-tile");
+      var pill = document.getElementById("selectedPortalPill");
+      var widInput = document.getElementById("workId") || document.querySelector('input[type="text"]');
+      function selectTile(tile) {
+        tiles.forEach(function (t) { t.classList.remove("active"); });
+        tile.classList.add("active");
+        if (pill) pill.textContent = "Signing in to: " + tile.getAttribute("data-label");
+        if (widInput) widInput.focus();
+      }
+      var paramRole = new URLSearchParams(window.location.search).get("role");
+      tiles.forEach(function (tile) {
+        tile.addEventListener("click", function () { selectTile(tile); });
+        if (paramRole && tile.getAttribute("data-role") === paramRole) selectTile(tile);
+      });
     })();
   </script>
 </body>
